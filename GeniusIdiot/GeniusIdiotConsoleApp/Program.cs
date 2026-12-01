@@ -8,24 +8,32 @@ public class MainClass
     {
         Console.WriteLine("Введите свое имя: ");
         string name = Console.ReadLine();
-        string pathTest = "../../../data/test.txt";
-        string pathResults = "../../../data/result.txt";
+        string pathTest = "data/test.txt"; // путь к файлу с вопросами
+        string pathResults = "data/result.txt"; // путь к файлу с предыдущими результатами
         File.AppendAllText(pathTest, "");
         while (true)
         {
-            List<string> list = new List<string>;
+            List<string> list = new List<string>();
             if (File.Exists(pathTest))
             {
                 AddQuestion(pathTest);
             }
-            File.ReadAllLines("")
-            int countCorrectAnswer = AskQuestion(countStep);
-            GettingResults(countCorrectAnswer, name);
-            Console.WriteLine("Хотите сыграть ещё раз (Да / Нет):");
-            if (Console.ReadLine() != "Да")
+            List<string> list1 = File.ReadAllLines(pathTest).ToList<string>();
+
+            foreach (string a in list1)
             {
-                break;
+                Console.WriteLine(a);
             }
+            // string[] test = File.ReadAllLines("");
+
+
+            // int countCorrectAnswer = AskQuestion(countStep);
+            // GettingResults(countCorrectAnswer, name);
+            // Console.WriteLine("Хотите сыграть ещё раз (Да / Нет):");
+            // if (Console.ReadLine() != "Да")
+            // {
+            //     break;
+            // }
 
         }
 
@@ -37,7 +45,7 @@ public class MainClass
         Console.WriteLine("Введите количество добавляемых вопросов: ");
         int countQuestions = int.Parse(Console.ReadLine());
 
-        Console.WriteLine("Добавьте вопросы и правильные ответы на них (1 вопрос - 1 ответ): ");
+        Console.WriteLine("Добавьте вопросы и правильные ответы на них (1 вопрос - 1 ответ, без тире): ");
         List<string> question = new List<string>();
         List<string> answers = new List<string>();
 
@@ -49,45 +57,46 @@ public class MainClass
         }
 
         File.AppendAllText(path, Convert.ToString(countQuestions));
+        File.AppendAllLines()
         File.AppendAllLines(path, question);
         File.AppendAllLines(path, answers);
 
     }
-    static int AskQuestion(int countStep)
-    {
+    // static int AskQuestion(int countStep)
+    // {
         
-        int[] bank = new int[questionBank.Length];
-        for (int i = 0; i < bank.Length; i++)
-        {
-            bank[i] = i;
-        }
-        int countCorrectAnswer = 0;
-        Random rand = new Random();
-        while (countStep > 0)
-        {
-            int i = rand.Next(questionBank.Length);
-            while (bank[i] == -1)
-            {
-                i = rand.Next(questionBank.Length);
-            }
-            bank[i] = -1;
-            Console.WriteLine(questionBank[i]);
-            string answer = Console.ReadLine();
+    //     int[] bank = new int[questionBank.Length];
+    //     for (int i = 0; i < bank.Length; i++)
+    //     {
+    //         bank[i] = i;
+    //     }
+    //     int countCorrectAnswer = 0;
+    //     Random rand = new Random();
+    //     while (countStep > 0)
+    //     {
+    //         int i = rand.Next(questionBank.Length);
+    //         while (bank[i] == -1)
+    //         {
+    //             i = rand.Next(questionBank.Length);
+    //         }
+    //         bank[i] = -1;
+    //         Console.WriteLine(questionBank[i]);
+    //         string answer = Console.ReadLine();
 
-            int number;
-            if (!int.TryParse(answer, out number))
-            {
-                Console.WriteLine("Пожалуйста, введите число");
-            }
+    //         int number;
+    //         if (!int.TryParse(answer, out number))
+    //         {
+    //             Console.WriteLine("Пожалуйста, введите число");
+    //         }
 
-            if (answer == answerBank[i])
-            {
-                countCorrectAnswer++;
-            }
-            countStep--;
-        }
-        return countCorrectAnswer;
-    }
+    //         if (answer == answerBank[i])
+    //         {
+    //             countCorrectAnswer++;
+    //         }
+    //         countStep--;
+    //     }
+    //     return countCorrectAnswer;
+    // }
 
     static void GettingResults(int countCorrectAnswer, string name)
     {
