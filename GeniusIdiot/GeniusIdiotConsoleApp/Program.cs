@@ -42,6 +42,7 @@ public class MainClass
 
     static void AddQuestion(string path)
     {
+        // нужно записывать с файла все данные, а потом перезаписывать его полностью
         Console.WriteLine("Введите количество добавляемых вопросов: ");
         int countQuestions = int.Parse(Console.ReadLine());
 
@@ -55,7 +56,7 @@ public class MainClass
             question.Add(q[0]);
             answers.Add(q[1]);
         }
-
+        File.
         File.AppendAllText(path, Convert.ToString(countQuestions));
         File.AppendAllLines()
         File.AppendAllLines(path, question);
