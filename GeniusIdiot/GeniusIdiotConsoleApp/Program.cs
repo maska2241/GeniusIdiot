@@ -6,6 +6,7 @@ public class MainClass
 {
     public static void Main()
     {
+        Console.WriteLine("Добро пожаловать на викторину!");
         Console.WriteLine("Введите свое имя: ");
         string name = Console.ReadLine();
         string pathTest = "../../../data/test.txt"; // путь к файлу с вопросами
@@ -32,20 +33,12 @@ public class MainClass
             Console.WriteLine(result);
             File.AppendAllText(pathResults, result + "\n");
 
+            ChangeTheTest(pathTest);
 
-
-            Console.WriteLine("Хотите изменить тест? (Да / Нет)");
+            Console.WriteLine("Хотите посмотреть результаты других игроков?");
             if (Console.ReadLine().ToLower() == "да")
             {
-                Console.Write("Что вы хотите сделать? (Добавить / Удалить) вопрос: ");
-                if (Console.ReadLine() == "Добавить")
-                {
-                    AddQuestion(pathTest);
-                }
-                else if (Console.ReadLine() == "Удалить")
-                {
-                    RemoveQuestions(pathTest);
-                }
+                ShowResults(pathResults);
             }
 
             Console.WriteLine("Хотите сыграть ещё раз? (Да / Нет)");
@@ -59,7 +52,35 @@ public class MainClass
 
     }
 
-    //static void ChangeTheTest()
+    static void ChangeTheTest(string path)
+    {
+        Console.WriteLine("Хотите изменить тест? (Да / Нет)");
+        if (Console.ReadLine().ToLower() == "да")
+        {
+            Console.Write("Что вы хотите сделать? (Добавить / Удалить) вопрос: ");
+            if (Console.ReadLine() == "Добавить")
+            {
+                AddQuestion(path);
+            }
+            else if (Console.ReadLine() == "Удалить")
+            {
+                RemoveQuestions(path);
+            }
+        }
+    }
+
+    static void ShowResults(string path)
+    {
+        Console.WriteLine($"| {"Имя",-30} | {"Результат",-15} |");
+        Console.WriteLine("-----------------------------------------------------------");
+        string[] results = File.ReadAllLines(path);
+        foreach (string res in results)
+        {
+            string[] str = res.Split(" ");
+            Console.WriteLine($"| {str[0],-30} | {str[1],-15} |");
+        }
+        Console.WriteLine("-----------------------------------------------------------");
+    }
 
     static void AddQuestion(string path)
     {
@@ -72,29 +93,35 @@ public class MainClass
         List<string> data = File.ReadAllLines(path).ToList<string>();
         int count = data.Count();
 
-        Console.WriteLine("Добавьте вопросы и правильные ответы на них (1 вопрос - 1 ответ, без тире): ");
+
         for (int i = 0; i < count / 2; i++) // записываем с файла старые вопросы
         {
             question.Add(data[i]);
             answers.Add(data[i + count / 2]);
         }
 
+        Console.WriteLine("Добавьте вопросы и правильные ответы на них: ");
+        Console.WriteLine("1 вопрос - 1 ответ, НА РАЗНЫХ СТРОКАХ, ОТВЕТЫ ТОЛЬКО ЧИСЛА!!!");
+
         for (int i = 0; i < countQuestions; i++) // Добавляем новые вопросы
         {
-            string[] q = Console.ReadLine().Split();
-            question.Add(q[0]);
-            answers.Add(q[1]);
+            question.Add(Console.ReadLine());
+            string s = Console.ReadLine();
+            while (!int.TryParse(s, out count))
+            {
+                Console.WriteLine("ОТВЕТЫ ТОЛЬКО ЧИСЛА!!!");
+                s = Console.ReadLine();
+            }
+
+            answers.Add(s);
         }
 
         File.WriteAllLines(path, question);
-        File.WriteAllLines(path, answers);
-
+        File.AppendAllLines(path, answers);
     }
 
     static void RemoveQuestions(string path)
     {
-
-
         List<string> questions = new List<string>();
         List<string> answers = new List<string>();
         File.AppendAllText(path, "");
