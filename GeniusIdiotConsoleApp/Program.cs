@@ -57,12 +57,14 @@ public class MainClass
         Console.WriteLine("Хотите изменить тест? (Да / Нет)");
         if (Console.ReadLine().ToLower() == "да")
         {
+            string action = Console.ReadLine();
+
             Console.Write("Что вы хотите сделать? (Добавить / Удалить) вопрос: ");
-            if (Console.ReadLine() == "Добавить")
+            if (action == "Добавить")
             {
                 AddQuestion(path);
             }
-            else if (Console.ReadLine() == "Удалить")
+            else if (action == "Удалить")
             {
                 RemoveQuestions(path);
             }
@@ -155,19 +157,31 @@ public class MainClass
 
         for (int i = 0; i < count; i++)
         {
-            Console.WriteLine($"{i + 1}. {questions[i]} - {answers}");
+            Console.WriteLine($"{i + 1}. {questions[i]} - {answers[i]}");
         }
 
         for (int i = 0; i < countQuestions; i++) // Удаляем новые вопросы
         {
             Console.Write("Выберите номер удаляемого вопроса: ");
-            int n = Convert.ToInt32(Console.ReadLine());
-            questions.RemoveAt(n - 1);
-            answers.RemoveAt(n - 1);
+
+            string input = Console.ReadLine();
+
+            while (!int.TryParse(input, out int n) ||
+                   n < 1 ||
+                   n > questions.Count)
+            {
+                Console.Write("Введите правильный номер: ");
+                input = Console.ReadLine();
+            }
+
+            int index = int.Parse(input);
+
+            questions.RemoveAt(index - 1);
+            answers.RemoveAt(index - 1);
         }
 
         File.WriteAllLines(path, questions);
-        File.WriteAllLines(path, answers);
+        File.AppendAllLines(path, answers);
 
     }
 
@@ -187,9 +201,10 @@ public class MainClass
             string answer = Console.ReadLine();
 
             int number;
-            if (!int.TryParse(answer, out number))
+            while (!int.TryParse(answer, out _))
             {
                 Console.WriteLine("Пожалуйста, введите число");
+                answer = Console.ReadLine();
             }
 
             if (answer == answers[i])
