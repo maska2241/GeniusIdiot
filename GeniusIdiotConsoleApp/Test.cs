@@ -1,31 +1,26 @@
-// Нужно добавить удаление вопросов +
-// Добавить проверку на существование вопросов
-// Поменять ввод для введения вопросов
-//using System;
-//using System.Numerics;
-//using System.Collections.Generic;
+// using System;
+// using System.Numerics;
+// using System.Collections.Generic;
 
-//class Program
-//{
-//    public static void Main()
-//    {
-//        int n = Convert.ToInt32(Console.ReadLine());
-//        List<string> bookShell = new List<string>();
-//        for (int i = 0; i < n; i++)
-//        {
-//            bookShell.Add(Console.ReadLine());
-//        }
+// class Program
+// {
+//     public static void Main()
+//     {
+//         Stack<string> stack = new Stack<string>();
+//         string[] s1 = Console.ReadLine().Split(' ');
+//         stack.Push(s1[0]);
+//         for (int i = 1; i < s1.Length; i++)
+//         {
+//             if (s1[i] != s1[i - 1])
+//             stack.Push(s1[i]);
+//         }
 
-//        int m = Convert.ToInt32(Console.ReadLine());
+//         foreach (string str  in stack)
+//         {
+//             Console.Write(str + " ");
+//         }
+        
+//     }
 
-//        for (int i = 0; i < m; i++)
-//        {
-//            bookShell.Remove(Console.ReadLine());
-//        }
-
-//        bookShell.Remove(Console.ReadLine());
-
-//        string resBook = Console.ReadLine();
-//        Console.WriteLine(bookShell.IndexOf(resBook) + 1);
-//    }
-//}
+    
+// }

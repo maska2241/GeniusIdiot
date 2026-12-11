@@ -9,8 +9,8 @@ public class MainClass
         Console.WriteLine("Добро пожаловать на викторину!");
         Console.WriteLine("Введите свое имя: ");
         string name = Console.ReadLine();
-        string pathTest = "../../../data/test.txt"; // путь к файлу с вопросами
-        string pathResults = "../../../data/result.txt"; // путь к файлу с предыдущими результатами
+        string pathTest = "data/test.txt"; // путь к файлу с вопросами
+        string pathResults = "data/result.txt"; // путь к файлу с предыдущими результатами
         while (true)
         {
             if (!File.Exists(pathTest))
@@ -27,6 +27,17 @@ public class MainClass
 
             List<string> data = File.ReadAllLines(pathTest).ToList<string>();
             int countStep = data.Count() / 2;
+            if (data.Count == 0)
+            {
+                Console.WriteLine("Вопросов ещё нет, добавьте свои.");
+                AddQuestion(pathTest);
+
+                Console.WriteLine("Хотите пройти тест? (Да / Нет)");
+                if (Console.ReadLine().ToLower() != "да")
+                {
+                    continue;
+                }
+            }
 
             int countCorrectAnswer = AskQuestion(countStep, data);
             string result = GettingResults(countCorrectAnswer, countStep, name);
@@ -68,6 +79,7 @@ public class MainClass
             {
                 RemoveQuestions(path);
             }
+            
         }
     }
 
@@ -155,13 +167,14 @@ public class MainClass
             answers.Add(data[i + count]);
         }
 
-        for (int i = 0; i < count; i++)
-        {
-            Console.WriteLine($"{i + 1}. {questions[i]} - {answers[i]}");
-        }
-
+        
+        int cnt = count;
         for (int i = 0; i < countQuestions; i++) // Удаляем новые вопросы
         {
+            for (int j = 0; j < cnt; j++)
+            {
+                Console.WriteLine($"{j + 1}. {questions[j]} - {answers[j]}");
+            }
             Console.Write("Выберите номер удаляемого вопроса: ");
 
             string input = Console.ReadLine();
@@ -175,7 +188,7 @@ public class MainClass
             }
 
             int index = int.Parse(input);
-
+            cnt--;
             questions.RemoveAt(index - 1);
             answers.RemoveAt(index - 1);
         }
