@@ -6,11 +6,20 @@ public class MainClass
 {
     public static void Main()
     {
+        // Console.WriteLine(AppContext.BaseDirectory);
+        // Console.WriteLine(Directory.GetCurrentDirectory());
         Console.WriteLine("Добро пожаловать на викторину!");
         Console.WriteLine("Введите свое имя: ");
         string name = Console.ReadLine();
-        string pathTest = "data/test.txt"; // путь к файлу с вопросами
-        string pathResults = "data/result.txt"; // путь к файлу с предыдущими результатами
+        string dataDirectory = Path.Combine(
+            Directory.GetCurrentDirectory(),
+            "data"
+        );
+
+        Directory.CreateDirectory(dataDirectory);
+
+        string pathTest = Path.Combine(dataDirectory, "test.txt");
+        string pathResults = Path.Combine(dataDirectory, "result.txt");
         while (true)
         {
             if (!File.Exists(pathTest))
@@ -38,6 +47,7 @@ public class MainClass
                     continue;
                 }
             }
+            countStep = data.Count() / 2;
 
             int countCorrectAnswer = AskQuestion(countStep, data);
             string result = GettingResults(countCorrectAnswer, countStep, name);
@@ -68,9 +78,8 @@ public class MainClass
         Console.WriteLine("Хотите изменить тест? (Да / Нет)");
         if (Console.ReadLine().ToLower() == "да")
         {
-            string action = Console.ReadLine();
-
             Console.Write("Что вы хотите сделать? (Добавить / Удалить) вопрос: ");
+            string action = Console.ReadLine();
             if (action == "Добавить")
             {
                 AddQuestion(path);
